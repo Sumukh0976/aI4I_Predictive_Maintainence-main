@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101b19">
+    <meta name="description" content="A data-driven predictive maintenance dashboard for the AI4I machine fleet.">
+    <title>Forge — Predictive maintenance</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#" aria-label="Forge home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M6 22.5 13.2 8l4.1 9.2 3.1-5.4L26 23" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 25h21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          </span>
+          <span class="brand-name">forge<span class="brand-period">.</span></span>
+        </a>
+
+        <div class="workspace-switcher">
+          <span class="workspace-avatar">N</span>
+          <span class="workspace-copy"><strong>Northstar plant</strong><small>Production site</small></span>
+          <svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </div>
+
+        <span class="nav-label">WORKSPACE</span>
+        <nav class="nav-list" aria-label="Dashboard slides">
+          <button class="nav-item is-active" data-slide="overview" aria-current="page">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="5.5" height="6" rx="1"/><rect x="11.5" y="3" width="5.5" height="3.5" rx="1"/><rect x="11.5" y="8.5" width="5.5" height="8.5" rx="1"/><rect x="3" y="11" width="5.5" height="6" rx="1"/></svg>
+            <span>Overview</span><span class="nav-shortcut">01</span>
+          </button>
+          <button class="nav-item" data-slide="fleet">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M7 7h6M7 10h6M7 13h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <span>Machine fleet</span><span class="nav-shortcut">02</span>
+          </button>
+          <button class="nav-item" data-slide="insights">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 16V9m4 7V5m5 11v-4m5 4V3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M2 17h16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <span>Insights</span><span class="nav-shortcut">03</span>
+          </button>
+          <button class="nav-item" data-slide="alerts">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.8 8a5.8 5.8 0 0 0-11.6 0c0 6-2 6-2 7.5h15.6c0-1.5-2-1.5-2-7.5ZM8 18h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Failure log</span><span class="nav-badge" id="alertNavCount">—</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="model-status"><span class="status-dot"></span><span><strong>Model artifact saved</strong><small>Gradient Boosting · v1.0</small></span></div>
+          <button class="user-profile" type="button" aria-label="Signed in as Alex Morgan">
+            <span class="user-avatar">AM</span><span class="user-copy"><strong>Alex Morgan</strong><small>Plant manager</small></span>
+            <svg class="more-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="10" r="1" fill="currentColor"/><circle cx="10" cy="10" r="1" fill="currentColor"/><circle cx="16" cy="10" r="1" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>Northstar plant</span><span class="crumb-slash">/</span><strong id="breadcrumbCurrent">Overview</strong></div>
+          <div class="topbar-actions">
+            <span class="dataset-pill" id="datasetStatus"><span class="status-dot"></span> Waiting for dataset</span>
+            <button class="icon-button" id="refreshButton" type="button" aria-label="Reload project dataset" title="Reload project dataset">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 8a6.2 6.2 0 0 0-10.8-2L3.5 8M4 4v4h4m-4 4a6.2 6.2 0 0 0 10.8 2l1.7-2M16 16v-4h-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="button button-primary button-compact" id="importButton" type="button">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13V3m0 0L6.5 6.5M10 3l3.5 3.5M4 12.5v3A1.5 1.5 0 0 0 5.5 17h9a1.5 1.5 0 0 0 1.5-1.5v-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Import data
+            </button>
+            <input class="visually-hidden" id="fileInput" type="file" accept=".csv,text/csv">
+          </div>
+        </header>
+
+        <div class="page-wrap">
+          <section class="slide is-visible" id="slide-overview" aria-labelledby="overviewTitle">
+            <div class="page-heading">
+              <div><div class="eyebrow"><span class="eyebrow-line"></span> <span id="snapshotDate"></span> <span class="eyebrow-live"><span class="status-dot"></span> DATASET SNAPSHOT</span></div>
+                <h1 id="overviewTitle">Good morning, Alex <span class="wave">✳</span></h1>
+                <p class="page-subtitle">Here’s what’s happening across your equipment today.</p></div>
+              <div class="heading-actions"><span class="period-label"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12" rx="2"/><path d="M6.5 2.5v4M13.5 2.5v4M3 8.5h14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg> Dataset snapshot</span>
+                <button class="button button-secondary" type="button" data-go="fleet">View fleet <span aria-hidden="true">↗</span></button></div>
+            </div>
+
+            <div class="kpi-grid">
+              <article class="kpi-card"><div class="kpi-top"><span class="kpi-label">Machines monitored</span><span class="kpi-icon kpi-icon-green"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M7 8h6M7 11h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></div><div class="kpi-value" id="machineCount">—</div><div class="kpi-foot"><span class="kpi-dot green"></span><span>Units in dataset</span></div></article>
+              <article class="kpi-card"><div class="kpi-top"><span class="kpi-label">Recorded failures</span><span class="kpi-icon kpi-icon-red"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 18 17H2L10 3Z"/><path d="M10 8v4m0 2v.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div><div class="kpi-value" id="failureCount">—</div><div class="kpi-foot"><span class="kpi-dot red"></span><span>Across the full dataset</span></div></article>
+              <article class="kpi-card"><div class="kpi-top"><span class="kpi-label">Failure rate</span><span class="kpi-icon kpi-icon-amber"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 15.5 7.5 11l3 2.5L17 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 6H17v4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div class="kpi-value" id="failureRate">—</div><div class="kpi-foot"><span class="kpi-dot amber"></span><span>Recorded failure labels</span></div></article>
+              <article class="kpi-card"><div class="kpi-top"><span class="kpi-label">Avg. tool wear</span><span class="kpi-icon kpi-icon-blue"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l2.5 1.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div class="kpi-value" id="avgWear">—<small> min</small></div><div class="kpi-foot"><span class="kpi-dot blue"></span><span>Across all machine readings</span></div></article>
+            </div>
+
+            <div class="overview-grid">
+              <article class="panel health-panel">
+                <div class="panel-heading"><div><span class="panel-kicker">FLEET HEALTH</span><h2>Equipment overview</h2></div><button class="text-action" type="button" data-go="fleet">View all <span aria-hidden="true">↗</span></button></div>
+                <div class="health-summary"><div class="health-ring" id="healthRing"><div class="ring-center"><strong id="healthyPercent">—</strong><span>without failures</span></div></div><div class="health-legend"><div class="legend-row"><span class="legend-color legend-healthy"></span><span>No recorded failure</span><strong id="healthyCount">—</strong></div><div class="legend-row"><span class="legend-color legend-failure"></span><span>Failure recorded</span><strong id="healthFailureCount">—</strong></div><div class="health-footnote">Based on the failure labels in your dataset.</div></div></div>
+                <div class="type-breakdown"><div class="subsection-label">MACHINE MIX <span>by type</span></div><div class="type-bars" id="typeBars"><div class="empty-inline">Import a CSV to see machine mix.</div></div></div>
+              </article>
+              <article class="panel failures-panel"><div class="panel-heading"><div><span class="panel-kicker">RECENT ACTIVITY</span><h2>Failure modes</h2></div><span class="soft-tag"><span class="status-dot"></span> Dataset totals</span></div>
+                <div class="mode-chart" id="modeChart"><div class="chart-empty">Import the project dataset to see failure mode totals.</div></div>
+                <div class="chart-foot"><span>Failure mode flags</span><span>Count</span></div>
+              </article>
+            </div>
+
+            <section class="panel table-panel" aria-labelledby="recentHeading">
+              <div class="panel-heading table-panel-heading"><div><span class="panel-kicker">FLEET SNAPSHOT</span><h2 id="recentHeading">Machine readings</h2></div><div class="table-heading-actions"><span class="table-note" id="tableContext">Waiting for dataset</span><button class="text-action" type="button" data-go="fleet">Open fleet <span aria-hidden="true">↗</span></button></div></div>
+              <div class="table-scroll"><table><thead><tr><th>Machine</th><th>Type</th><th>Air temp.</th><th>Process temp.</th><th>Speed</th><th>Torque</th><th>Tool wear</th><th>Status</th></tr></thead><tbody id="overviewTableBody"><tr><td class="empty-table" colspan="8">Import the AI4I CSV to populate your fleet dashboard.</td></tr></tbody></table></div>
+              <div class="table-footer"><span id="overviewTableCount">0 machines</span><button class="text-action" type="button" data-go="fleet">View all machines <span aria-hidden="true">→</span></button></div>
+            </section>
+            <footer class="page-footer"><span>FORGE <span class="footer-separator">/</span> PREDICTIVE MAINTENANCE</span><span>Data shown reflects recorded dataset values, not live telemetry.</span></footer>
+          </section>
+
+          <section class="slide" id="slide-fleet" aria-labelledby="fleetTitle" hidden>
+            <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> ASSET DIRECTORY <span class="eyebrow-live"><span class="status-dot"></span> FLEET DATA</span></div><h1 id="fleetTitle">Machine fleet</h1><p class="page-subtitle">Review sensor readings and recorded failure status across your equipment.</p></div><div class="heading-actions"><button class="button button-secondary" type="button" data-go="overview">← Overview</button></div></div>
+            <div class="kpi-grid fleet-kpis">
+              <article class="kpi-card"><div class="kpi-top"><span class="kpi-label">Total machines</span><span class="kpi-icon kpi-icon-green"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M7 8h6M7 11h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></div><div class="kpi-value" id="fleetTotal">—</div><div class="kpi-foot"><span class="kpi-dot green"></span><span>Equipment records</span></div></article>
+              <article class="kpi-card"><div class="kpi-top"><span class="kpi-label">Type L</span><span class="kpi-icon kpi-icon-blue">L</span></div><div class="kpi-value" id="fleetTypeL">—</div><div class="kpi-foot"><span class="kpi-dot blue"></span><span>Low product variant</span></div></article>
+              <article class="kpi-card"><div class="kpi-top"><span class="kpi-label">Type M</span><span class="kpi-icon kpi-icon-amber">M</span></div><div class="kpi-value" id="fleetTypeM">—</div><div class="kpi-foot"><span class="kpi-dot amber"></span><span>Medium product variant</span></div></article>
+              <article class="kpi-card"><div class="kpi-top"><span class="kpi-label">Type H</span><span class="kpi-icon kpi-icon-green">H</span></div><div class="kpi-value" id="fleetTypeH">—</div><div class="kpi-foot"><span class="kpi-dot green"></span><span>High product variant</span></div></article>
+            </div>
+            <section class="panel fleet-table-panel"><div class="fleet-toolbar"><div><span class="panel-kicker">EQUIPMENT REGISTER</span><h2>All machine readings</h2></div><div class="fleet-filters"><label class="search-box"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m13 13 4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input id="fleetSearch" type="search" placeholder="Search machine ID" aria-label="Search by machine ID"></label><select id="statusFilter" aria-label="Filter by failure status"><option value="all">All statuses</option><option value="failure">Failure recorded</option><option value="healthy">No failure recorded</option></select><select id="typeFilter" aria-label="Filter by machine type"><option value="all">All types</option><option value="L">Type L</option><option value="M">Type M</option><option value="H">Type H</option></select></div></div>
+              <div class="table-scroll fleet-table-scroll"><table><thead><tr><th>Machine</th><th>Type</th><th>Air temp.</th><th>Process temp.</th><th>Speed</th><th>Torque</th><th>Tool wear</th><th>Status</th></tr></thead><tbody id="fleetTableBody"><tr><td class="empty-table" colspan="8">Import a CSV file to see machine readings.</td></tr></tbody></table></div>
+              <div class="table-footer fleet-footer"><span id="fleetResultsCount">0 machines</span><div class="pagination"><button class="page-button" id="previousPage" type="button" aria-label="Previous page" disabled>←</button><span id="pageLabel">Page 0 of 0</span><button class="page-button" id="nextPage" type="button" aria-label="Next page" disabled>→</button></div></div>
+            </section>
+            <footer class="page-footer"><span>FORGE <span class="footer-separator">/</span> PREDICTIVE MAINTENANCE</span><span>Failure status is taken from the “Machine failure” dataset label.</span></footer>
+          </section>
+
+          <section class="slide" id="slide-insights" aria-labelledby="insightsTitle" hidden>
+            <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> DATA EXPLORER <span class="eyebrow-live"><span class="status-dot"></span> AI4I 2020</span></div><h1 id="insightsTitle">Insights</h1><p class="page-subtitle">Explore what the recorded failure labels and sensor readings tell you.</p></div><div class="heading-actions"><button class="button button-secondary" type="button" data-go="overview">← Overview</button></div></div>
+            <div class="insights-grid">
+              <article class="panel insight-card"><div class="panel-heading"><div><span class="panel-kicker">FAILURE DISTRIBUTION</span><h2>Failure modes</h2></div><span class="soft-tag">Recorded flags</span></div><p class="insight-copy">A record can include more than one failure-mode flag, so these counts may not sum to the total number of failed machines.</p><div class="mode-chart mode-chart-tall" id="insightModeChart"><div class="chart-empty">Import a CSV to explore failure modes.</div></div></article>
+              <article class="panel insight-card"><div class="panel-heading"><div><span class="panel-kicker">FAILURES BY VARIANT</span><h2>Failure rate by type</h2></div><span class="soft-tag">Recorded labels</span></div><p class="insight-copy">Share of machine records marked with a failure for each product variant.</p><div class="type-rate-chart" id="typeRateChart"><div class="chart-empty">Import a CSV to compare machine types.</div></div></article>
+              <article class="panel sensor-card"><div class="panel-heading"><div><span class="panel-kicker">OPERATING CONDITIONS</span><h2>Average sensor readings</h2></div><span class="soft-tag">Dataset average</span></div><div class="sensor-list" id="sensorAverages"><div class="chart-empty">Import a CSV to see sensor averages.</div></div></article>
+              <article class="panel model-card"><div class="model-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M3 12h3m12 0h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></div><span class="panel-kicker">MODEL CONTEXT</span><h2>About these insights</h2><p>The charts on this page summarize observed CSV values. They do not represent a live connection to machinery or on-the-fly model predictions.</p><div class="model-card-meta"><span>Prediction model</span><strong>Gradient Boosting</strong></div><div class="model-card-meta"><span>Training target</span><strong>Machine failure</strong></div><div class="model-card-meta"><span>Model artifact</span><strong>predictive_maintenance_model.joblib</strong></div></article>
+            </div>
+            <footer class="page-footer"><span>FORGE <span class="footer-separator">/</span> PREDICTIVE MAINTENANCE</span><span>Summaries update when a new CSV is imported.</span></footer>
+          </section>
+
+          <section class="slide" id="slide-alerts" aria-labelledby="alertsTitle" hidden>
+            <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> MAINTENANCE QUEUE <span class="eyebrow-live"><span class="status-dot"></span> FAILURE LABELS</span></div><h1 id="alertsTitle">Failure log</h1><p class="page-subtitle">Machines marked with a failure in the source dataset and their associated failure modes.</p></div><div class="heading-actions"><button class="button button-secondary" type="button" data-go="fleet">Review fleet <span aria-hidden="true">↗</span></button></div></div>
+            <div class="alert-summary"><span class="alert-summary-icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 18 17H2L10 3Z"/><path d="M10 8v4m0 2v.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><div><strong><span id="alertSummaryCount">—</span> machines have a recorded failure</strong><p>These are historical labels from the imported CSV, not active incident alerts.</p></div><button class="button button-secondary" type="button" data-go="insights">Explore insights <span aria-hidden="true">↗</span></button></div>
+            <section class="panel fleet-table-panel"><div class="fleet-toolbar"><div><span class="panel-kicker">REVIEW RECORDS</span><h2>Failed machine readings</h2></div><div class="fleet-filters"><label class="search-box"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m13 13 4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input id="alertSearch" type="search" placeholder="Search machine ID" aria-label="Search failed machines"></label><select id="modeFilter" aria-label="Filter by failure mode"><option value="all">All failure modes</option><option value="TWF">Tool wear (TWF)</option><option value="HDF">Heat dissipation (HDF)</option><option value="PWF">Power (PWF)</option><option value="OSF">Overstrain (OSF)</option><option value="RNF">Random (RNF)</option></select></div></div>
+              <div class="table-scroll fleet-table-scroll"><table><thead><tr><th>Machine</th><th>Type</th><th>Air temp.</th><th>Process temp.</th><th>Speed</th><th>Torque</th><th>Tool wear</th><th>Failure mode</th></tr></thead><tbody id="alertTableBody"><tr><td class="empty-table" colspan="8">Import a CSV to see recorded failures.</td></tr></tbody></table></div>
+              <div class="table-footer fleet-footer"><span id="alertResultsCount">0 records</span><div class="pagination"><button class="page-button" id="previousAlertPage" type="button" aria-label="Previous page" disabled>←</button><span id="alertPageLabel">Page 0 of 0</span><button class="page-button" id="nextAlertPage" type="button" aria-label="Next page" disabled>→</button></div></div>
+            </section>
+            <footer class="page-footer"><span>FORGE <span class="footer-separator">/</span> PREDICTIVE MAINTENANCE</span><span>Review maintenance actions with your operational team.</span></footer>
+          </section>
+        </div>
+      </main>
+    </div>
+    <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
